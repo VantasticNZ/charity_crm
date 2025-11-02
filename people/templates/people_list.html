@@ -1,0 +1,13 @@
+<h1>People & Entities</h1>
+{% if profiles %}
+<ul>
+  {% for person in profiles %}
+  <li>
+    {{ person.name }} — {{ person.profile_type }} — {{ person.email }}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No profiles yet.</p>
+{% endif %}
+<a href="{{ url_for('people_bp.add_person') }}">Add new profile</a>

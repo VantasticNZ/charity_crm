@@ -1,0 +1,18 @@
+<h1>Add Relationship for {{ person.full_name() }}</h1>
+<form method="post">
+  <label>Relationship Type</label>
+  <select name="relationship_type" required>
+    {% for t in rel_types %}
+      <option value="{{ t }}">{{ t }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Related To</label>
+  <select name="related_to" required>
+    {% for p in others %}
+      <option value="{{ p.id }}">{{ p.full_name() }}</option>
+    {% endfor %}
+  </select>
+
+  <button type="submit">Add Relationship</button>
+</form>

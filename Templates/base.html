@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charity CRM</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+</head>
+<body>
+  <nav class="container-fluid">
+  <ul>
+    <li><strong>Charity CRM</strong></li>
+  </ul>
+  <ul>
+    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+  <li><a href="{{ url_for('people_list') }}">People</a></li>
+    <li><a href="{{ url_for('projects') }}">Projects</a></li>
+    <li><a href="{{ url_for('assets') }}">Assets</a></li>
+    <li><a href="{{ url_for('comms') }}">Comms</a></li>
+    <li><a href="{{ url_for('hr') }}">HR</a></li>
+    <li><a href="{{ url_for('settings') }}">Settings</a></li>
+    <li><a href="{{ url_for('help_page') }}">Help</a></li>
+  </ul>
+</nav>
+
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="container">
+    <small>© {{ 2025 }} Charity CRM Demo</small>
+  </footer>
+</body>
+</html>

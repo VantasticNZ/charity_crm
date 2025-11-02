@@ -1,0 +1,8 @@
+<!-- projects_list.html -->
+<h1>Projects</h1>
+<ul>
+{% for p in projects %}
+  <li>{{ p.name }}</li>
+{% endfor %}
+</ul>
+<a href="{{ url_for('projects_bp.add_project') }}">Add new</a>

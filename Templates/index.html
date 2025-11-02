@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Welcome to Charity CRM</h2>
+<p>You are currently running in <strong>{{ mode }}</strong> mode.</p>
+
+{% if mode == "Demo" %}
+<article>
+  <h3>Sandbox Mode</h3>
+  <p>This is a safe testing environment with sample data. Any changes here won’t affect your live system.</p>
+  <p><a href="{{ url_for('toggle_demo') }}" role="button">Switch to Live Mode</a></p>
+</article>
+{% else %}
+<article>
+  <h3>Live Mode</h3>
+  <p>This is your real data environment. Please back up regularly.</p>
+  <p><a href="{{ url_for('toggle_demo') }}" role="button" class="secondary">Switch to Demo Mode</a></p>
+</article>
+{% endif %}
+
+{% endblock %}

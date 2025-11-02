@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>People & Entities</h2>
+<p><a href="{{ url_for('people_add') }}" role="button">Add New Profile</a></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in profiles %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.profile_type }}</td>
+      <td>{{ p.email }}</td>
+      <td>{{ p.phone }}</td>
+      <td>{{ p.notes }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No profiles yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

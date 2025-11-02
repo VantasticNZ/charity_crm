@@ -1,0 +1,30 @@
+<h1>{{ profile.full_name() }}</h1>
+<p><b>Type:</b> {{ profile.profile_type }}</p>
+<p><b>Email:</b> {{ profile.email }}</p>
+<p><b>Phone:</b> {{ profile.phone }}</p>
+<p><b>Notes:</b> {{ profile.notes }}</p>
+
+<h3>Roles</h3>
+<ul>
+  {% for r in profile.roles %}
+    <li>{{ r.role_type }} {% if r.active_from %} (from {{ r.active_from }}){% endif %}</li>
+  {% else %}
+    <li>No roles yet.</li>
+  {% endfor %}
+</ul>
+<a href="{{ url_for('people_bp.add_role', profile_id=profile.id) }}">Add Role</a>
+
+<h3>Relationships</h3>
+<ul>
+  {% for rel in profile.relationships_from %}
+    <li>{{ rel.relationship_type }} → {{ rel.related_to.full_name() }}</li>
+  {% endfor %}
+  {% for rel in profile.relationships_to %}
+    <li>{{ rel.relationship_type }} ← {{ rel.person.full_name() }}</li>
+  {% else %}
+    <li>No relationships yet.</li>
+  {% endfor %}
+</ul>
+<a href="{{ url_for('people_bp.add_relationship', profile_id=profile.id) }}">Add Relationship</a>
+
+<p><a href="{{ url_for('people_bp.list_people') }}">Back to list</a></p>

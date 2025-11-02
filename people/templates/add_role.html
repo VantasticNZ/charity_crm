@@ -1,0 +1,16 @@
+<h1>Add Role for {{ profile.full_name() }}</h1>
+<form method="post">
+  <label>Role Type</label>
+  <select name="role_type" required>
+    {% for r in role_types %}
+      <option value="{{ r }}">{{ r }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Active From</label>
+  <input type="date" name="active_from">
+  <label>Active To</label>
+  <input type="date" name="active_to">
+
+  <button type="submit">Add Role</button>
+</form>
